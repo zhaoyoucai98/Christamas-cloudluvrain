@@ -256,8 +256,8 @@ function landscape(){
  for(let i=0;i<3700;i++){let u=r(),x=r()*W,y=lake+H*.206*u;g.fillStyle=r()<.35?'#46ffcd':'#a2bde4';g.globalAlpha=rnd(.01,.23)*(1-u);g.fillRect(x,y,rnd(.001,.035)*W,.3+u)}
  g.globalAlpha=1;haze(g,X,H*.81,T*.51,H*.1,'#010718');
  haze(g,X,H*.795,T*.53,T*.04,'#7ecae761');
- haze(g,X,H*.82,T*.29,H*.11,'#ffb6dc55');
- for(let i=0;i<730;i++){let v=pow(r(),2),x=X+rnd(-1,1)*T*(.33-.28*sqrt(v))*r(),y=H*(.811+.175*v);g.fillStyle=r()<.7?'#fdbbdc':'#ffedf5';g.globalAlpha=rnd(.04,.75)*(1-v);g.fillRect(x,y,rnd(.6,13),rnd(.25,1.5))}
+ haze(g,X,H*.82,T*.29,H*.11,'#ffd5e550');
+ for(let i=0;i<730;i++){let v=pow(r(),2),x=X+rnd(-1,1)*T*(.33-.28*sqrt(v))*r(),y=H*(.811+.175*v);g.fillStyle=r()<.7?'#ffd3e2':'#fff3f7';g.globalAlpha=rnd(.04,.75)*(1-v);g.fillRect(x,y,rnd(.6,13),rnd(.25,1.5))}
  g.globalAlpha=1;
 }
 function background(t){
@@ -285,7 +285,7 @@ function flakes(t,near){
 }
 
 let cache,cacheAngle=999,cacheTilt=0,angle=0,tilt=0;
-const pearl=flare('#ffbbdf'),twinkle=flare('#ffddf4',true);
+const pearl=flare('#ffe5ef'),twinkle=flare('#fff4f8',true);
 const dust=[],sparks=[],drift=[];
 const detail=768, stride=detail+32,rows=detail+96;
 const field=new Float32Array(stride*rows),soft=new Float32Array(stride*rows/16);
@@ -355,12 +355,12 @@ function bake(){
   let f=field[i],k=i*4;
   if(f<.002){data[k+3]=0;continue}
   let a=f/(f+.37);
-  data[k]=255;data[k+1]=158+89*a;data[k+2]=188+65*a;data[k+3]=255*a
+  data[k]=255;data[k+1]=209+45*a;data[k+2]=222+33*a;data[k+3]=255*a
  }
  for(let i=0;i<soft.length;i++){
   let f=soft[i],k=i*4;
   let a=f/(f+.35);
-  blur[k]=157+98*a;blur[k+1]=78+105*a;blur[k+2]=111+105*a;blur[k+3]=a*245
+  blur[k]=170+85*a;blur[k+1]=119+98*a;blur[k+2]=138+94*a;blur[k+3]=a*245
  }
  tex.putImageData(rgba,0,0);mist.putImageData(fog,0,0)
 }
@@ -368,18 +368,18 @@ function tree(t,gather,flash,near){
  const c=cos(angle),s=sin(angle),view=.091+tilt,g=ctx;
  if(abs(cacheAngle-angle)>.002||abs(cacheTilt-tilt)>.001)bake();
  g.save();g.translate(X,Y);g.scale(T,T);
- haze(g,0,.55,.56,.73,'#170f28bd');
- haze(g,0,.77,.64,.39,'#1c1023b5');
+ haze(g,0,.55,.56,.73,'#180f1cda');
+ haze(g,0,.77,.64,.39,'#1d1019d8');
  g.globalCompositeOperation='lighter';
  const w=stride/detail,h=rows/detail,top=-40/detail;
- haze(g,0,.55,.4,.65,'#ee92c438');
- haze(g,0,.78,.54,.28,'#ffabda28');
- haze(g,0,1,.47,.056,'#ffa1ce74');
- haze(g,0,1,.20,.033,'#ffdbeb9e');
+ haze(g,0,.55,.4,.65,'#ffcadc36');
+ haze(g,0,.78,.54,.28,'#ffd2e029');
+ haze(g,0,1,.47,.056,'#ffd0e06a');
+ haze(g,0,1,.20,.033,'#ffebf18c');
  sprite(g,pearl,0,1,.41,.066);
- g.globalAlpha=.81-.25*near;
+ g.globalAlpha=.88-.25*near;
  g.drawImage(mist.canvas,-w/2,top,w,h);
- g.globalAlpha=.8-.44*near;
+ g.globalAlpha=.68-.36*near;
  g.drawImage(tex.canvas,-w/2,top,w,h);
  for(let n of sparks){
   let z=n.z*c-n.x*s;if(z<-.015)continue;
